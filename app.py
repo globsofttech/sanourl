@@ -212,7 +212,8 @@ def shorten_url():
         urls_collection.insert_one(url_data)
         
         # Generate short URL
-        short_url = request.host_url + short_code
+        short_domain = os.getenv("SHORT_DOMAIN", "").rstrip("/")
+        short_url = f"{short_domain}/{short_code}" if short_domain else request.host_url + short_code
         
         return jsonify({
             "success": True,
@@ -263,7 +264,7 @@ def sitemap():
     pages = []
     
     pages.append({
-        'loc': 'https://sanourl.globsoft.tech/',
+        'loc': 'https://sanourl.vercel.app/',
         'lastmod': datetime.utcnow().strftime('%Y-%m-%d'),
         'changefreq': 'daily',
         'priority': '1.0'
